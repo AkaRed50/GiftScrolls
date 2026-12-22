@@ -1,0 +1,49 @@
+:root {
+    --bg: #f9f3e6;
+    --paper: #fdf9f0;
+    --red: #8f1414;
+    --red-light: #b91c1c;
+    --red-texture: url("../assets/red-texture.jpg");
+    --bg-texture: url("../assets/background-texture.jpg");
+    --gold: #c8962e;
+    --gold-light: #e5be5c;
+    --ink: #4a120b;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            rgba(200, 150, 46, 0.045) 0px,
+            rgba(200, 150, 46, 0.045) 2px,
+            transparent 2px,
+            transparent 26px
+        ),
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45), transparent 60%),
+        var(--bg-texture);
+    background-position: center;
+    background-size: auto, auto, cover;
+    background-repeat: repeat, no-repeat, no-repeat;
+    background-attachment: scroll, scroll, fixed;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--red-texture) center / cover no-repeat, var(--red);
+    color: var(--bg);
+}
